@@ -9,7 +9,27 @@ if (menuBtn && mainNav) {
   });
 }
 
-// CONTACT FORM - only runs on Home page where form exists
+// ADVICE BUTTON - separate, runs even if form code has an error
+const jokeBtn = document.getElementById('jokeBtn');
+const apiResult = document.getElementById('apiResult');
+if (jokeBtn && apiResult) {
+  jokeBtn.addEventListener('click', () => {
+    apiResult.textContent = 'Button clicked - loading advice...';
+    fetch('https://api.adviceslip.com/advice', { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) { throw new Error('API returned an error: ' + response.status); }
+        return response.json();
+      })
+      .then((data) => {
+        apiResult.innerHTML = '<strong>Advice:</strong><br>' + data.slip.advice;
+      })
+      .catch((error) => {
+        apiResult.textContent = 'Could not load advice. Please try again. Error: ' + error.message;
+      });
+  });
+}
+
+// CONTACT FORM - only runs on Home page
 const form = document.getElementById('contactForm');
 if (form) {
   const fullName = document.getElementById('fullName');
@@ -27,10 +47,12 @@ if (form) {
   }
 
   [[fullName, 'fullNameError'], [email, 'emailError'], [phone, 'phoneError'], [message, 'messageError']].forEach(([input, errorId]) => {
-    input.addEventListener('input', () => {
-      clearError(input, errorId);
-      document.getElementById('formSuccess').textContent = '';
-    });
+    if (input) {
+      input.addEventListener('input', () => {
+        clearError(input, errorId);
+        document.getElementById('formSuccess').textContent = '';
+      });
+    }
   });
 
   form.addEventListener('submit', (event) => {
@@ -44,16 +66,4 @@ if (form) {
     if (email.value.trim() !== '' && !email.value.includes('@')) { showError(email, 'emailError', 'Email must contain @.'); isValid = false; }
     if (isValid) { document.getElementById('formSuccess').textContent = 'Success! Form passed validation.'; }
   });
-
-    const jokeBtn = document.getElementById('jokeBtn');
-  const apiResult = document.getElementById('apiResult');
-  jokeBtn.addEventListener('click', () => {
-    apiResult.textContent = 'Loading advice...';
-    fetch('https://api.adviceslip.com/advice', { cache: 'no-cache' })
-      .then((response) => {
-        if (!response.ok) { throw new Error('API returned an error: ' + response.status); }
-        return response.json();
-      })
-      .then((data) => { apiResult.innerHTML = '<strong>Advice:</strong><br>' + data.slip.advice; })
-      .catch((error) => { apiResult.textContent = 'Could not load advice. Please try again. Error: ' + error.message; });
-  });
+}
