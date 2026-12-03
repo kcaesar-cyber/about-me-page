@@ -45,16 +45,15 @@ if (form) {
     if (isValid) { document.getElementById('formSuccess').textContent = 'Success! Form passed validation.'; }
   });
 
-  const jokeBtn = document.getElementById('jokeBtn');
+    const jokeBtn = document.getElementById('jokeBtn');
   const apiResult = document.getElementById('apiResult');
   jokeBtn.addEventListener('click', () => {
-    apiResult.textContent = 'Loading joke...';
-    fetch('https://official-joke-api.appspot.com/random_joke')
+    apiResult.textContent = 'Loading advice...';
+    fetch('https://api.adviceslip.com/advice', { cache: 'no-cache' })
       .then((response) => {
         if (!response.ok) { throw new Error('API returned an error: ' + response.status); }
         return response.json();
       })
-      .then((data) => { apiResult.innerHTML = '<strong>' + data.setup + '</strong><br>' + data.punchline; })
-      .catch((error) => { apiResult.textContent = 'Could not load a joke. Please try again. Error: ' + error.message; });
+      .then((data) => { apiResult.innerHTML = '<strong>Advice:</strong><br>' + data.slip.advice; })
+      .catch((error) => { apiResult.textContent = 'Could not load advice. Please try again. Error: ' + error.message; });
   });
-}
