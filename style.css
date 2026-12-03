@@ -23,3 +23,17 @@ footer { background: #2E1A22; color: #FFFFFF; text-align: center; padding: 24px;
   #main-nav { display: none; }
   #main-nav.nav-open { display: block; }
 }
+/* CONTACT FORM - paste at bottom of style.css */
+.card { background: white; width: 100%; max-width: 520px; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-top: 6px solid #e75480; margin: 0 auto; }
+.card h2 { font-size: 24px; margin: 0 0 6px; color: #222; }
+.card .sub { color: #666; margin: 0 0 12px; font-size: 14px; }
+.card label { display: block; font-weight: bold; margin: 16px 0 6px; font-size: 14px; }
+.card input, .card textarea { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 10px; font-size: 15px; box-sizing: border-box; }
+.card input:focus, .card textarea:focus { outline: none; border-color: #e75480; }
+.card input.invalid, .card textarea.invalid { border-color: #d32f2f; background: #fff0f0; }
+.error { color: #d32f2f; font-size: 13px; min-height: 18px; margin: 6px 0 0; }
+.success { color: #1a7f37; font-size: 14px; font-weight: bold; min-height: 20px; margin-top: 14px; }
+.card button { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 18px; }
+#submitBtn { background: #e75480; color: white; }
+#jokeBtn { background: #ffe3ec; color: #7a1f3d; }
+#apiResult { background: #fff5f8; border: 1px solid #ffd1de; border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 14px; line-height: 1.5; }

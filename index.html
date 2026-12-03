@@ -9,7 +9,7 @@
 <h1><button id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>About Me</h1>
 <p>Hi, I'm Gabriella from New York.</p>
 </header>
-<nav id=" main-nav">
+<nav id="main-nav">
 <a href="index.html">Home</a>
 <a href="projects.html">Projects / Work</a>
 <a href="about.html">About / Contact</a>
@@ -29,9 +29,46 @@
 <h2>Goals</h2>
 <p>Finish my web development class.</p>
 </section>
+
+<!-- NEW: CONTACT FORM SECTION STARTS HERE - PASTE THIS SECTION IN MAIN -->
+<section id="contact">
+<div class="card">
+  <h2>Contact Us</h2>
+  <p class="sub">Fill out all 4 fields. Errors show right under the field.</p>
+
+  <form id="contactForm" novalidate>
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" name="fullName" placeholder="Gabriella Cedeno" required>
+    <p class="error" id="fullNameError" aria-live="polite"></p>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="you@email.com" required>
+    <p class="error" id="emailError" aria-live="polite"></p>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="(718) 555-0100" required>
+    <p class="error" id="phoneError" aria-live="polite"></p>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="3" placeholder="Tell us what you need help with..." required></textarea>
+    <p class="error" id="messageError" aria-live="polite"></p>
+
+    <button type="submit" id="submitBtn">Submit Form</button>
+    <p class="success" id="formSuccess"></p>
+  </form>
+
+  <hr>
+  <h3>Bonus: Fetch a Joke</h3>
+  <p class="sub">This uses fetch() to call a free public API.</p>
+  <button type="button" id="jokeBtn">Get a Random Joke</button>
+  <div id="apiResult">Click the button to load a joke here.</div>
+</div>
+</section>
+<!-- NEW: CONTACT FORM SECTION ENDS HERE -->
+
 </main>
 <footer>
-<p>2026 Gabriella Cedeno</p>
+<p>2026 Gabriella Caesar</p>
 </footer>
 <script src="script.js" defer></script>
 </body>
