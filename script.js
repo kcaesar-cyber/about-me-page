@@ -41,27 +41,6 @@ if (form) {
     if (isValid) { document.getElementById('formSuccess').textContent = 'Success! Form passed validation.'; }
   });
 }
-// WEATHER - PASTE THIS AT THE VERY BOTTOM OF script.js
-const weatherBtn = document.getElementById('weatherBtn');
-const weatherResult = document.getElementById('weatherResult');
-if (weatherBtn && weatherResult) {
-  weatherBtn.addEventListener('click', () => {
-    weatherResult.textContent = 'Loading weather...';
-    function loadWeather(lat, lon, label) {
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`)
-        .then((r) => { if (!r.ok) throw new Error('Weather API error: ' + r.status); return r.json(); })
-        .then((data) => { weatherResult.innerHTML = `<strong>${label}</strong><br>Temp: ${data.current.temperature_2m}°F<br>Weather code: ${data.current.weather_code}`; })
-        .catch((e) => { weatherResult.textContent = 'Could not load weather. ' + e.message; });
-    }
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => loadWeather(pos.coords.latitude, pos.coords.longitude, 'Your Location'),
-        () => loadWeather(40.7128, -74.0060, 'New York City - fallback because location was denied'),
-        { timeout: 5000 }
-      );
-    } else { loadWeather(40.7128, -74.0060, 'New York City - fallback'); }
-  });
-}
 // WEATHER - works with location OR typed city, no sharing required
 const weatherBtn = document.getElementById('weatherBtn');
 const cityWeatherBtn = document.getElementById('cityWeatherBtn');
