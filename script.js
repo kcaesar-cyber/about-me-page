@@ -62,3 +62,45 @@ if (weatherBtn && weatherResult) {
     } else { loadWeather(40.7128, -74.0060, 'New York City - fallback'); }
   });
 }
+// WEATHER - works with location OR typed city, no sharing required
+const weatherBtn = document.getElementById('weatherBtn');
+const cityWeatherBtn = document.getElementById('cityWeatherBtn');
+const cityInput = document.getElementById('cityInput');
+const weatherResult = document.getElementById('weatherResult');
+
+function loadWeather(lat, lon, label) {
+  weatherResult.textContent = 'Loading weather for ' + label + '...';
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`)
+    .then((r) => { if (!r.ok) throw new Error('Weather API error: ' + r.status); return r.json(); })
+    .then((data) => { weatherResult.innerHTML = `<strong>${label}</strong><br>Temp: ${data.current.temperature_2m}°F<br>Weather code: ${data.current.weather_code}`; })
+    .catch((e) => { weatherResult.textContent = 'Could not load weather. ' + e.message; });
+}
+
+if (weatherBtn && weatherResult) {
+  weatherBtn.addEventListener('click', () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => loadWeather(pos.coords.latitude, pos.coords.longitude, 'Your Location'),
+        () => { weatherResult.textContent = 'Location denied. No problem - type a city below instead.'; }
+      );
+    } else {
+      weatherResult.textContent = 'Location is not supported. Type a city below instead.';
+    }
+  });
+}
+
+if (cityWeatherBtn && cityInput && weatherResult) {
+  cityWeatherBtn.addEventListener('click', () => {
+    const city = cityInput.value.trim();
+    if (city === '') { weatherResult.textContent = 'Please type a city first, like New York.'; return; }
+    weatherResult.textContent = 'Looking up ' + city + '...';
+    fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+      .then((r) => { if (!r.ok) throw new Error('City lookup error: ' + r.status); return r.json(); })
+      .then((data) => {
+        if (!data.results || data.results.length === 0) { weatherResult.textContent = 'City not found. Try another spelling.'; return; }
+        const place = data.results[0];
+        loadWeather(place.latitude, place.longitude, place.name + ', ' + (place.admin1 || ''));
+      })
+      .catch((e) => { weatherResult.textContent = 'Could not find that city. ' + e.message; });
+  });
+}
