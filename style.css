@@ -68,3 +68,24 @@ a { color: #005A9C; }
 @media (max-width: 700px) {
   main { grid-template-columns: 1fr; }
 }
+/* CHEETAH PRINT - Gabriella signature accent */
+.cheetah-bar {
+  height: 18px;
+  border-radius: 20px;
+  border: 2px solid #111111;
+  background-color: #D4AF37;
+  background-image:
+    radial-gradient(circle at 10px 9px, #111111 0 5px, transparent 6px),
+    radial-gradient(circle at 30px 6px, #111111 0 4px, transparent 5px),
+    radial-gradient(circle at 50px 10px, #8B5A2B 0 5px, transparent 6px),
+    radial-gradient(circle at 70px 5px, #111111 0 4px, transparent 5px),
+    radial-gradient(circle at 90px 9px, #111111 0 5px, transparent 6px);
+  background-size: 100px 18px;
+  background-repeat: repeat-x;
+  margin: 16px 0;
+}
+.cheetah-border {
+  border: 3px solid #111111;
+  outline: 3px solid #D4AF37;
+  outline-offset: 2px;
+}
