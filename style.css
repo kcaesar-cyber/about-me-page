@@ -1,44 +1,34 @@
-body { margin: 0; padding: 0 16px; font-family: Arial, Helvetica, sans-serif; background: #FFF0F7; color: #222; }
-header { max-width: 800px; margin: 0 auto; padding: 20px 0 10px; background: white; border-radius: 0 0 20px 20px; border-bottom: 8px solid #222; position: relative; overflow: hidden; }
-/* COW PRINT - black spots on white header */
-header::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background-image: radial-gradient(#222 12px, transparent 13px), radial-gradient(#222 8px, transparent 9px); background-size: 60px 20px, 90px 20px; background-position: 0 0, 30px 5px; opacity: 0.9; }
-nav { max-width: 800px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 0; }
-nav a { color: #7a1f3d; font-weight: bold; background: #D9FF7A; padding: 8px 12px; border-radius: 20px; text-decoration: none; }
-nav a:hover { background: #FF4FA0; color: white; }
-main { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 12px; border: 3px solid #FF4FA0; }
-img { max-width: 100%; height: auto; border-radius: 10px; }
-footer { max-width: 800px; margin: 20px auto; text-align: center; color: #666; }
-#menu-btn { background: #FF4FA0; color: white; border: none; padding: 8px 12px; border-radius: 20px; cursor: pointer; margin-right: 8px; }
-
-/* BUBBLY CARDS */
-.bubbly-card { background: #FFF0F7; border: 2px solid #FF4FA0; border-radius: 18px; padding: 18px; margin: 18px 0; }
-.bubbly-card h2 { margin: 0 0 8px; color: #7a1f3d; }
-.lime-btn { background: #A6E22E; color: #222; border: none; padding: 12px; border-radius: 20px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; }
-.lime-btn:hover { background: #FF4FA0; color: white; }
-.pink-btn { background: #A3E635; color: #000000; border: none; padding: 12px; border-radius: 20px; font-weight: 700 bold; cursor: pointer; width: 100%; }
-
-/* Cow print divider */
-.cow-divider { height: 22px; border-radius: 20px; background: white; background-image: radial-gradient(#222 10px, transparent 11px), radial-gradient(#222 7px, transparent 8px); background-size: 55px 22px, 80px 22px; background-position: 0 0, 25px 5px; margin: 18px 0; border: 2px solid #FF4FA0; }
-
-.card { background: white; width: 100%; max-width: 520px; padding: 28px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-top: 6px solid #FF4FA0; margin: 0 auto; box-sizing: border-box; }
-.card h2 { font-size: 24px; margin: 0 0 6px; }
-.card .sub { color: #444444; margin: 0 0 12px; font-size: 14px; }
-.card label { display: block; font-weight: bold; margin: 16px 0 6px; font-size: 14px; }
-.card input, .card textarea { width: 100%; padding: 12px; border: 1.5px solid #ddd; border-radius: 12px; font-size: 15px; box-sizing: border-box; }
-.card input:focus, .card textarea:focus { outline: none; border-color: #FF4FA0; }
-.card input.invalid, .card textarea.invalid { border-color: #d32f2f; background: #fff0f0; }
-.error { color: #d32f2f; font-size: 13px; min-height: 18px; margin: 6px 0 0; }
-.success { color: #1a7f37; font-size: 14px; font-weight: bold; min-height: 20px; margin-top: 14px; }
-.card button { width: 100%; padding: 13px; border: none; border-radius: 20px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 18px; }
-#submitBtn { background: #FF4FA0; color: white; }
-#jokeBtn { background: #D9FF7A; color: #222; }
-#apiResult { background: #FFF0F7; border: 1px solid #FF4FA0; border-radius: 12px; padding: 14px; margin-top: 12px; font-size: 14px; line-height: 1.5; }
-
-@media (max-width: 600px) {
-  h1 { font-size: 24px; }
-  nav { flex-direction: column; }
-  .card { padding: 18px; }
+/* GABRIELLA CAESAR - Pretty. Precise. Poppin. */
+* { box-sizing: border-box; }
+body {
+  background: #FFF9F5;
+  color: #111111;
+  font-family: 'Poppins', Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
 }
+header { background: #FFE3F1; border-bottom: 2px solid #111; padding-bottom: 10px; }
+nav { display: flex; gap: 12px; justify-content: center; padding: 12px; background: #111; }
+nav a { color: #fff; text-decoration: none; font-weight: 700; }
+nav a:hover { color: #FF4FA0; }
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.bubbly-card, .card {
+  background: #FFF9F5;
+  border: 2px solid #111111;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 4px 4px 0 #FF4FA0;
+  margin: 0;
+  height: 100%;
+}
+h2, h3 { color: #880E4F; margin-top: 0; }
 .profile-photo {
   width: 100%;
   max-width: 260px;
@@ -48,18 +38,33 @@ footer { max-width: 800px; margin: 20px auto; text-align: center; color: #666; }
   margin: 12px auto;
   border: 4px solid #FF4FA0;
   border-radius: 20px;
+  box-shadow: 4px 4px 0 #D4AF37;
 }
-/* WAVE FIX - Menu + Submit buttons only */
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #ddd;
+  margin: 6px 0;
+  font-family: inherit;
+}
+button { cursor: pointer; padding: 12px 18px; border-radius: 20px; font-weight: 700; }
+.sub { color: #444444; font-size: 14px; }
+.error { color: #B00020; font-size: 13px; min-height: 18px; }
+.success { color: #006400; font-weight: 700; }
+.invalid { border-color: #B00020 !important; }
+/* WAVE CONTRAST FIX - FORCED */
 #menu-btn {
-  background-color: #880E4F;
-  color: #FFFFFF;
-  font-weight: 700;
-  border: 2px solid #880E4F;
+  background-color: #880E4F !important;
+  color: #FFFFFF !important;
+  border: 2px solid #880E4F !important;
 }
-
-#submitBtn {
-  background-color: #000000;
-  color: #FFFFFF;
-  font-weight: 700;
-  border: 2px solid #000000;
+#submitBtn, #jokeBtn, #weatherBtn, #cityWeatherBtn, .lime-btn {
+  background-color: #A3E635 !important;
+  color: #000000 !important;
+  border: 2px solid #111111 !important;
+}
+a { color: #005A9C; }
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }
 }

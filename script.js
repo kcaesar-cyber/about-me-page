@@ -41,12 +41,10 @@ if (form) {
     if (isValid) { document.getElementById('formSuccess').textContent = 'Success! Form passed validation.'; }
   });
 }
-// WEATHER - works with location OR typed city, no sharing required
 const weatherBtn = document.getElementById('weatherBtn');
 const cityWeatherBtn = document.getElementById('cityWeatherBtn');
 const cityInput = document.getElementById('cityInput');
 const weatherResult = document.getElementById('weatherResult');
-
 function loadWeather(lat, lon, label) {
   weatherResult.textContent = 'Loading weather for ' + label + '...';
   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`)
@@ -54,7 +52,6 @@ function loadWeather(lat, lon, label) {
     .then((data) => { weatherResult.innerHTML = `<strong>${label}</strong><br>Temp: ${data.current.temperature_2m}°F<br>Weather code: ${data.current.weather_code}`; })
     .catch((e) => { weatherResult.textContent = 'Could not load weather. ' + e.message; });
 }
-
 if (weatherBtn && weatherResult) {
   weatherBtn.addEventListener('click', () => {
     if (navigator.geolocation) {
@@ -67,7 +64,6 @@ if (weatherBtn && weatherResult) {
     }
   });
 }
-
 if (cityWeatherBtn && cityInput && weatherResult) {
   cityWeatherBtn.addEventListener('click', () => {
     const city = cityInput.value.trim();
