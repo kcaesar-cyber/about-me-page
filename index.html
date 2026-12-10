@@ -48,9 +48,18 @@
 <div id="weatherResult" style="margin-top:12px; font-size:14px;">Click a button above to load weather. Weather data by Open-Meteo.</div>
 </section>
 <section class="bubbly-card" style="text-align:center;">
+<style>
+  @media (max-width: 700px) {
+    .two-cards {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<!-- START: Song + Contact side-by-side -->
+<div class="two-cards" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; align-items: start;">
 <!-- Currently Playing: My Life Right Now - Higher -->
-<section style="max-width: 560px; margin: 0 auto 36px; padding: 24px; background: #fff; border: 2px solid #ff8fc7; border-radius: 20px; text-align: center;">
-  <h2 style="margin-top: 0;">Currently Playing: My Life Right Now</h2>
+<section style="max-width: 100%; margin: 0; padding: 24px; background: #fff; border: 2px solid #ff8fc7; border-radius: 20px; text-align: center;">  <h2 style="margin-top: 0;">Currently Playing: My Life Right Now</h2>
 
   <h3 style="margin-bottom: 12px;">Higher - Madison Ryann Ward</h3>
 
@@ -115,5 +124,75 @@
 <p style="margin:4px 0 0; font-size:13px; color:#FF4FA0;">Gabriella Caesar • Cedeño roots • Brooklyn-raised, West Indian-rooted, IT-bound. © 2026 Gabriella Caesar</p>
 </footer>
 <script src="script.js" defer></script>
+  <!-- START: Song + Contact side-by-side -->
+<style>
+  @media (max-width: 700px) {
+    .two-cards {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<div class="two-cards" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; align-items: start; padding: 0 16px 24px 16px;">
+
+  <!-- Song Card -->
+  <section style="max-width: 100%; margin: 0; padding: 24px; background: #fff; border: 2px solid #ff8fc7; border-radius: 20px; text-align: center;">
+    <h2 style="margin-top: 0;">Currently Playing: My Life Right Now</h2>
+    <h3 style="margin-bottom: 12px;">Higher - Madison Ryann Ward</h3>
+
+    <p style="text-align: left; line-height: 1.6; margin: 0 auto 16px auto;">
+      Walk her down the valley. Pack a piece of heaven for the bottoms of her feet.
+      Teach her how to jump and how to stretch when she reach.
+      I am learning how to lead, how to wait, and how to trust the giver —
+      while I am still becoming who I am meant to be.
+    </p>
+
+    <iframe
+      style="border-radius: 12px; display: block;"
+      src="https://open.spotify.com/embed/track/2cECFOWBuNNmPVUhlKLNtV?utm_source=generator&theme=1"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p style="font-size: 13px; opacity: 0.7; margin: 14px 0 8px 0;">
+      Press Play - 30-second preview, no account needed.
+    </p>
+
+    <a href="https://www.youtube.com/watch?v=cl4R7uwBuNo&t=75s" target="_blank" rel="noopener"
+       style="display: inline-block; background: #e7549a; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px;">
+      Listen to Verse 2 on YouTube
+    </a>
+  </section>
+
+  <!-- Contact Card -->
+  <section style="max-width: 100%; margin: 0; padding: 24px; background: #fff; border: 2px solid #ff8fc7; border-radius: 20px; text-align: center;">
+    <h2 style="margin-top: 0;">Contact Us</h2>
+    <p style="margin-top: 0; opacity: 0.75;">Send me a message and I will get back to you.</p>
+
+    <form action="mailto:hello@example.com" method="post" enctype="text/plain" style="text-align: left; display: grid; gap: 12px;">
+      <label style="font-weight: 700;">Name
+        <input type="text" name="Name" required style="display: block; width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ffb3d6; border-radius: 10px; box-sizing: border-box;">
+      </label>
+
+      <label style="font-weight: 700;">Email
+        <input type="email" name="Email" required style="display: block; width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ffb3d6; border-radius: 10px; box-sizing: border-box;">
+      </label>
+
+      <label style="font-weight: 700;">Message
+        <textarea name="Message" rows="4" required style="display: block; width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ffb3d6; border-radius: 10px; box-sizing: border-box;"></textarea>
+      </label>
+
+      <button type="submit" style="background: #e7549a; color: #fff; border: none; font-weight: 700; padding: 12px; border-radius: 999px; cursor: pointer;">
+        Send Message
+      </button>
+    </form>
+  </section>
+
+</div>
+<!-- END: Song + Contact side-by-side -->
 </body>
 </html>
