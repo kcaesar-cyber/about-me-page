@@ -1,3 +1,4 @@
+document.addEventListener('DOMContentLoaded', () => {
 const menuBtn = document.getElementById('menu-btn');
 const mainNav = document.getElementById('main-nav');
 if (menuBtn && mainNav) {
@@ -79,3 +80,4 @@ if (cityWeatherBtn && cityInput && weatherResult) {
       .catch((e) => { weatherResult.textContent = 'Could not find that city. ' + e.message; });
   });
 }
+});
